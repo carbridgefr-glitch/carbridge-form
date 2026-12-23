@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CarBridge | Η αναζήτησή μου</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #142e3b;
+    background: #eff5f5;
+    font: 16px/1.48 Arial, sans-serif;
+}
+
+header {
+    background: #102e3a;
+    color: white;
+}
+
+main, .wrap {
+    max-width: 740px;
+    margin: auto;
+    padding: 0 22px;
+}
+
+.row, nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.row {
+    height: 68px;
+}
+
+strong {
+    font-size: 25px;
+    letter-spacing: -1px;
+}
+
+strong span, small {
+    color: #69decb;
+}
+
+small {
+    font-size: 13px;
+}
+
+.hero {
+    position: relative;
+    padding: 15px 0 32px;
+}
+
+svg {
+    position: absolute;
+    width: 37%;
+    right: 0;
+    bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(23px, 4vw, 32px);
+    max-width: 61%;
+    line-height: 1.15;
+    letter-spacing: -.7px;
+    margin: 0;
+}
+
+form {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 22px 0;
+    box-shadow: 0 6px 26px #17394409;
+}
+
+#track {
+    display: flex;
+    gap: 6px;
+    margin: 9px 0 23px;
+}
+
+i {
+    height: 5px;
+    border-radius: 5px;
+    background: #dfeaea;
+    flex: 1;
+}
+
+i.on, button {
+    background: #007569;
+}
+
+b {
+    color: #007569;
+    font-size: 14px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+p, footer {
+    margin: 0;
+    color: #526a74;
+    font-size: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 0 0 35px;
+    font-size: 13px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+    margin: 24px 0;
+}
+
+.wide, fieldset {
+    grid-column: 1/-1;
+}
+
+label, legend {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+input, textarea, button {
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    border: 1px solid #bfcecf;
+    border-radius: 10px;
+    padding: 13px;
+    font-weight: 400;
+    background: #fcfdfd;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 84px;
+}
+
+fieldset, legend {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.options label {
+    cursor: pointer;
+    position: relative;
+    padding: 10px 14px;
+    border: 1px solid #c5d5d6;
+    border-radius: 24px;
+    font-weight: 400;
+}
+
+.options input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+}
+
+.options label:has(:checked) {
+    background: #dbf6ef;
+    color: #006359;
+    border-color: #028476;
+}
+
+.options label:has(:focus-visible),
+input:focus,
+textarea:focus {
+    outline: 2px solid #119c8d;
+}
+
+button {
+    border: none;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav {
+    border-top: 1px solid #e3eded;
+    padding-top: 20px;
+    margin-top: 24px;
+}
+
+button:last-child {
+    margin-left: auto;
+}
+
+.back {
+    color: #28515c;
+    background: #eef5f5;
+    padding: 14px;
+}
+
+dt {
+    font-size: 13px;
+    color: #57717b;
+}
+
+dd {
+    margin: 1px 0 14px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+h3 {
+    font-size: 17px;
+    color: #007569;
+    margin: 22px 0 8px;
+}
+
+#msg {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-top: 12px;
+    font-weight: bold;
+    color: #00665d;
+}
+
+#msg:empty {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#manual {
+    min-height: 200px;
+    font-size: 16px;
+}
+
+#notice {
+    background: #edf8f6;
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#notice a {
+    color: #00675e;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+nav.final {
+    margin-top: 14px;
+    padding-top: 0;
+    border: none;
+    flex-wrap: wrap;
+}
+
+nav.final #next {
+    flex: 1;
+    min-width: 145px;
+    font-size: 15px;
+    padding: 15px 9px;
+    background: #eef5f5;
+    color: #28515c;
+}
+
+#next svg {
+    position: static;
+    width: 19px;
+    height: 19px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+#emailAction {
+    display: block;
+    color: white;
+    background: #007569;
+    text-decoration: none;
+    text-align: center;
+    padding: 16px 10px;
+    border-radius: 11px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+#emailAction:hover {
+    background: #005e55;
+}
+
+#emailAction svg {
+    position: static;
+    width: 21px;
+    height: 21px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+#emailHelp {
+    font-size: 14px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 570px) {
+
+    main, .wrap {
+        padding: 0 14px;
+    }
+
+    form {
+        padding: 20px 16px;
+        margin: 14px 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    svg {
+        width: 39%;
+    }
+
+    .hero {
+        padding: 7px 0 23px;
+    }
+
+    .row {
+        height: 60px;
+    }
+
+    .options label {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+
+@media(max-width: 385px) {
+
+    nav.final #next {
+        width: 100%;
+        flex: auto;
+        order: -1;
+    }
+
+    nav.final #prev {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="wrap">
+
+        <div class="row">
+
+            <strong>Car<span>Bridge</span></strong>
+
+            <small>Καρτέλα πελάτη</small>
+
+        </div>
+
+        <div class="hero">
+
+            <h1>Βρείτε το επόμενο αυτοκίνητό σας</h1>
+
+            <svg
+                viewBox="0 0 320 110"
+                fill="none"
+                stroke="#68dcca"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3">
+
+                <path d="M37 84H13L9 73 13 54Q19 48 73 39L130 12Q151 4 222 10L273 32 301 37 306 72 298 80 275 83M220 84H94M91 39L136 17Q149 12 213 16L251 34ZM170 16L166 36M215 17L225 34M13 57L48 52 38 62 12 64M305 47L277 43 290 54H305M103 75L208 70M184 46h13M119 49h13"/>
+
+                <circle cx="65" cy="80" r="22"/>
+                <circle cx="247" cy="80" r="22"/>
+                <circle cx="65" cy="80" r="10"/>
+                <circle cx="247" cy="80" r="10"/>
+
+                <path opacity=".45" d="M17 103H301"/>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main>
+
+    <form method="dialog">
+
+        <b id="step"></b>
+
+        <div id="track"></div>
+
+        <div id="pages"></div>
+
+        <nav>
+
+            <button type="button" class="back" id="prev">
+                ← Πίσω
+            </button>
+
+            <button type="submit" id="next">
+                Συνέχεια →
+            </button>
+
+        </nav>
+
+        <p role="status" id="msg"></p>
+
+        <textarea
+            id="manual"
+            hidden
+            readonly
+            aria-label="Στοιχεία για χειροκίνητη αντιγραφή"></textarea>
+
+    </form>
+
+    <footer>
+        CarBridge · Πάτρα · carbridge.gr
+    </footer>
+
+</main>
+
+<script>
+
+/* =========================================
+   EMAIL ΠΑΡΑΛΗΠΤΗ CARBRIDGE
+========================================= */
+
+const recipientEmail = 'carbridgefr@gmail.com';
+
+
+/* =========================================
+   ΠΕΔΙΑ ΦΟΡΜΑΣ
+========================================= */
+
+const groups = [
+
+    [
+        'Στοιχεία επικοινωνίας',
+
+        'Πώς θέλετε να επικοινωνήσουμε μαζί σας; Το * δείχνει υποχρεωτικό πεδίο.',
+
+        [
+            'Ονοματεπώνυμο *',
+            'text',
+            'Όνομα και επώνυμο',
+            'name'
+        ],
+
+        [
+            'Κινητό *',
+            'tel',
+            'π.χ. 69Χ ΧΧΧ ΧΧΧΧ',
+            'tel'
+        ],
+
+        [
+            'Email',
+            'email',
+            'name@example.com',
+            'email'
+        ],
+
+        [
+            'Περιοχή',
+            'text',
+            'π.χ. Πάτρα',
+            'address-level2'
+        ],
+
+        [
+            'Προτιμώ επικοινωνία μέσω',
+            'radio',
+            'Κλήση|Viber|WhatsApp|Email'
+        ],
+
+        [
+            'Ώρες επικοινωνίας',
+            'wide',
+            'π.χ. Καθημερινά μετά τις 17:00'
+        ]
+    ],
+
+    [
+        'Ανάγκες και προτεραιότητες',
+
+        'Πείτε μας λίγα λόγια για τις καθημερινές σας διαδρομές.',
+
+        [
+            'Τι οδηγείτε τώρα και γιατί θέλετε να το αλλάξετε;',
+            'area',
+            'π.χ. Χρειάζομαι μεγαλύτερο χώρο αποσκευών.'
+        ],
+
+        [
+            'Πώς θα χρησιμοποιείτε το αυτοκίνητο;',
+            'area',
+            'Διαδρομές, επιβάτες, ανάγκες σε χώρους'
+        ],
+
+        [
+            'Τι έχετε ήδη δει και τι σας προβληματίζει;',
+            'area',
+            'π.χ. Τιμή, χιλιόμετρα, ιστορικό συντήρησης'
+        ]
+    ],
+
+    [
+        'Το αυτοκίνητο που ψάχνετε',
+
+        'Επιλέξτε όσα καύσιμα σας ενδιαφέρουν. Αφήστε κενό ό,τι δεν έχετε αποφασίσει.',
+
+        [
+            'Μάρκα, μοντέλο και έκδοση',
+            'wide',
+            'π.χ. Peugeot 3008 Allure'
+        ],
+
+        [
+            'Αμάξωμα',
+            'text',
+            'π.χ. SUV'
+        ],
+
+        [
+            'Χρώμα',
+            'text',
+            'π.χ. Λευκό ή γκρι'
+        ],
+
+        [
+            'Έτος από',
+            'number',
+            'π.χ. 2019'
+        ],
+
+        [
+            'Χιλιόμετρα έως',
+            'number',
+            'π.χ. 120000'
+        ],
+
+        [
+            'Καύσιμο',
+            'checkbox',
+            'Πετρέλαιο|Βενζίνη|Υβριδικό|Ηλεκτρικό|Υγραέριο|Αδιάφορο'
+        ],
+
+        [
+            'Κιβώτιο',
+            'radio',
+            'Αυτόματο|Χειροκίνητο|Αδιάφορο'
+        ],
+
+        [
+            'Απαραίτητος εξοπλισμός',
+            'area',
+            'π.χ. Κάμερα οπισθοπορείας, ISOFIX'
+        ],
+
+        [
+            'Πού υπάρχει ευελιξία;',
+            'area',
+            'Άλλα μοντέλα ή χαρακτηριστικά που θα εξετάζατε'
+        ]
+    ],
+
+    [
+        'Κόστος και χρόνος αγοράς',
+
+        'Υπολογίστε στο ποσό και τα έξοδα εισαγωγής, μεταφοράς και ταξινόμησης.',
+
+        [
+            'Ανώτατο ποσό (€)',
+            'number',
+            'π.χ. 18000'
+        ],
+
+        [
+            'Επιθυμητή παράδοση',
+            'text',
+            'π.χ. Σε δύο μήνες'
+        ],
+
+        [
+            'Σε ποιο στάδιο βρίσκεστε;',
+            'radio',
+            'Κάνω έρευνα αγοράς|Συγκρίνω επιλογές|Είμαι έτοιμος/η για αγορά'
+        ],
+
+        [
+            'Τι χρειάζεστε για να προχωρήσετε;',
+            'area',
+            'π.χ. Αναλυτική προσφορά και τεχνικό έλεγχο'
+        ]
+    ]
+
+];
+
+
+/* =========================================
+   ΒΑΣΙΚΕΣ ΜΕΤΑΒΛΗΤΕΣ
+========================================= */
+
+const form = document.querySelector('form');
+
+const get = id => document.getElementById(id);
+
+const pages = get('pages');
+
+const manual = get('manual');
+
+let pos = 0;
+
+let summary = '';
+
+
+/* =========================================
+   ΔΗΜΙΟΥΡΓΙΑ ΤΩΝ ΠΕΔΙΩΝ
+========================================= */
+
+groups.forEach(([title, desc, ...fields], i) => {
+
+    pages.insertAdjacentHTML(
+
+        'beforeend',
+
+        '<section hidden>' +
+
+        '<h2>' + title + '</h2>' +
+
+        '<p>' + desc + '</p>' +
+
+        '<div class="grid">' +
+
+        fields.map(([name, type, hint, auto], j) => {
+
+            let a = ' name="q' + i + j + '" ';
+
+            let lab =
+                '<label class="' +
+                (['area', 'wide'].includes(type) ? 'wide' : '') +
+                '">' +
+                name;
+
+            if (['radio', 'checkbox'].includes(type)) {
+
+                return '<fieldset>' +
+
+                    '<legend>' + name + '</legend>' +
+
+                    '<div class="options">' +
+
+                    hint.split('|').map(v =>
+
+                        '<label><input ' +
+
+                        a +
+
+                        'type="' + type +
+
+                        '" value="' + v + '">' +
+
+                        v +
+
+                        '</label>'
+
+                    ).join('') +
+
+                    '</div></fieldset>';
+            }
+
+            a += ' placeholder="' + hint + '" ' +
+
+                (auto ? 'autocomplete="' + auto + '" ' : '') +
+
+                (name.includes('*') ? 'required ' : '');
+
+            return lab +
+
+                (
+                    type === 'area'
+
+                    ? '<textarea maxlength="700" ' +
+                      a +
+                      '></textarea>'
+
+                    : '<input ' +
+
+                      a +
+
+                      ' type="' +
+
+                      (type === 'wide' ? 'text' : type) +
+
+                      '" ' +
+
+                      (
+                          type === 'number'
+
+                          ? 'min="' +
+                            (name === 'Έτος από' ? 1900 : 0) +
+                            '" inputmode="numeric"'
+
+                          : type === 'tel'
+
+                          ? 'maxlength="22"'
+
+                          : 'maxlength="150"'
+                      ) +
+
+                      '>'
+                ) +
+
+                '</label>';
+
+        }).join('') +
+
+        '</div></section>'
+
+    );
+
+});
+
+
+/* =========================================
+   ΤΕΛΙΚΗ ΚΑΡΤΕΛΑ ΚΑΙ ΑΠΟΣΤΟΛΗ EMAIL
+========================================= */
+
+pages.insertAdjacentHTML(
+
+    'beforeend',
+
+    '<section hidden>' +
+
+    '<h2>Η καρτέλα σας</h2>' +
+
+    '<p>Ελέγξτε τις απαντήσεις σας πριν τις στείλετε στην CarBridge.</p>' +
+
+    '<div id="result"></div>' +
+
+    '<p id="notice">' +
+
+    'Θα ανοίξει η εφαρμογή email με την καρτέλα σας και παραλήπτη το ' +
+
+    recipientEmail +
+
+    '. Ελέγξτε το μήνυμα και πατήστε «Αποστολή».' +
+
+    '</p>' +
+
+    '<a id="emailAction">' +
+
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+
+    '<rect x="2" y="4" width="20" height="16" rx="3"/>' +
+
+    '<path d="M3 6l9 7 9-7"/>' +
+
+    '</svg>' +
+
+    'Αποστολή μέσω email' +
+
+    '</a>' +
+
+    '<p id="emailHelp">' +
+
+    'Αν δεν ανοίξει το email ή λείπουν στοιχεία, πατήστε «Αντιγραφή στοιχείων» και επικολλήστε την καρτέλα σε νέο μήνυμα.' +
+
+    '</p>' +
+
+    '</section>'
+
+);
+
+
+/* =========================================
+   ΔΙΑΧΕΙΡΙΣΗ ΕΠΙΛΟΓΩΝ ΚΑΥΣΙΜΟΥ
+========================================= */
+
+form.oninput = e => {
+
+    let t = e.target;
+
+    t.setCustomValidity('');
+
+    if (t.type === 'checkbox' && t.checked) {
+
+        for (let f of form.elements[t.name]) {
+
+            if (
+                (f.value === 'Αδιάφορο') !==
+                (t.value === 'Αδιάφορο')
+            ) {
+
+                f.checked = false;
+
+            }
+
+        }
+
+    }
+
+};
+
+
+/* =========================================
+   ΕΜΦΑΝΙΣΗ ΒΗΜΑΤΩΝ
+========================================= */
+
+function render() {
+
+    [...pages.children].forEach((el, i) => {
+
+        el.hidden = i !== pos;
+
+        el.querySelectorAll('input,textarea').forEach(t => {
+
+            t.disabled = i !== pos;
+
+        });
+
+    });
+
+
+    get('prev').hidden = !pos;
+
+    get('msg').textContent = '';
+
+    get('step').textContent = pos === 4
+
+        ? 'Έλεγχος στοιχείων'
+
+        : 'Βήμα ' + (pos + 1) + ' από 4';
+
+
+    get('track').innerHTML = groups.map((_, i) =>
+
+        '<i class="' +
+
+        (i <= pos ? 'on' : '') +
+
+        '"></i>'
+
+    ).join('');
+
+
+    form.querySelector('nav').classList.toggle(
+
+        'final',
+
+        pos === 4
+
+    );
+
+
+    summary = '';
+
+    get('emailAction').removeAttribute('href');
+
+    manual.hidden = true;
+
+    manual.value = '';
+
+
+    get('next').innerHTML = pos === 4
+
+        ? '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+
+          '<rect x="8" y="8" width="13" height="13" rx="2"/>' +
+
+          '<path d="M15 5V4Q15 2 13 2H4Q2 2 2 4V13Q2 15 4 15H5"/>' +
+
+          '</svg>Αντιγραφή στοιχείων'
+
+        : pos === 3
+
+        ? 'Έλεγχος στοιχείων →'
+
+        : 'Συνέχεια →';
+
+
+    /* =====================================
+       ΣΥΓΚΕΝΤΡΩΣΗ ΑΠΑΝΤΗΣΕΩΝ
+    ===================================== */
+
+    if (pos === 4) {
+
+        const box = get('result');
+
+        box.replaceChildren();
+
+        const sections = [];
+
+
+        function add(tag, value) {
+
+            let el = document.createElement(tag);
+
+            el.textContent = value;
+
+            box.append(el);
+
+        }
+
+
+        groups.forEach(([title, d, ...fields], index) => {
+
+            const rows = [];
+
+            fields.forEach(([key], j) => {
+
+                const value = [
+
+                    ...form.querySelectorAll(
+
+                        '[name=q' + index + j + ']'
+
+                    )
+
+                ]
+
+                .filter(t =>
+
+                    !['radio', 'checkbox'].includes(t.type)
+
+                    || t.checked
+
+                )
+
+                .map(t => t.value.trim())
+
+                .join(', ');
+
+
+                if (!value) return;
+
+
+                if (!rows.length) {
+
+                    add('h3', title);
+
+                }
+
+
+                const label = key.replace(' *', '');
+
+
+                const display =
+
+                    key === 'Ανώτατο ποσό (€)'
+
+                    ? Number(value).toLocaleString('el-GR') + ' €'
+
+                    : key === 'Χιλιόμετρα έως'
+
+                    ? Number(value).toLocaleString('el-GR') + ' χλμ.'
+
+                    : value;
+
+
+                add('dt', label);
+
+                add('dd', display);
+
+                rows.push([label, display]);
+
+            });
+
+
+            sections.push({
+
+                title,
+
+                rows,
+
+                index
+
+            });
+
+        });
+
+
+        /* =================================
+           ΔΗΜΙΟΥΡΓΙΑ ΚΕΙΜΕΝΟΥ ΚΑΡΤΕΛΑΣ
+        ================================= */
+
+        summary = [
+
+            'CarBridge · Καρτέλα πελάτη · ' +
+
+            new Date().toLocaleDateString('el-GR'),
+
+            ...sections
+
+            .filter(section => section.rows.length)
+
+            .map(({title, rows}) =>
+
+                [
+
+                    title,
+
+                    ...rows.map(([label, value]) =>
+
+                        label + ' — ' + value
+
+                    )
+
+                ].join('\n')
+
+            )
+
+        ].join('\n\n');
+
+
+        /* =================================
+           ΠΡΟΣΥΜΠΛΗΡΩΜΕΝΟ EMAIL
+        ================================= */
+
+        const subject =
+            'CarBridge – Νέο αίτημα αναζήτησης αυτοκινήτου';
+
+        const body = summary.replace(/\r?\n/g, '\r\n');
+
+        get('emailAction').href =
+
+            'mailto:' +
+
+            recipientEmail +
+
+            '?subject=' +
+
+            encodeURIComponent(subject) +
+
+            '&body=' +
+
+            encodeURIComponent(body);
+
+    }
+
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* =========================================
+   ΚΟΥΜΠΙ ΠΙΣΩ
+========================================= */
+
+get('prev').onclick = () => {
+
+    pos--;
+
+    render();
+
+};
+
+
+/* =========================================
+   ΕΛΕΓΧΟΣ ΥΠΟΧΡΕΩΤΙΚΩΝ ΣΤΟΙΧΕΙΩΝ
+========================================= */
+
+form.onsubmit = async e => {
+
+    e.preventDefault();
+
+
+    if (pos === 0) {
+
+        let a = form.elements;
+
+
+        for (let [f, bad, msg] of [
+
+            [
+
+                a.q00,
+
+                !a.q00.value.trim(),
+
+                'Συμπληρώστε το όνομά σας.'
+
+            ],
+
+            [
+
+                a.q01,
+
+                a.q01.value.replace(/\D/g, '').length < 7,
+
+                'Ελέγξτε τον αριθμό σας.'
+
+            ],
+
+            [
+
+                a.q02,
+
+                a.q04.value === 'Email' && !a.q02.value,
+
+                'Συμπληρώστε το email σας.'
+
+            ]
+
+        ]) {
+
+            f.setCustomValidity(bad ? msg : '');
+
+            if (bad) {
+
+                return f.reportValidity();
+
+            }
+
+        }
+
+    }
+
+
+    /* ΜΕΤΑΒΑΣΗ ΣΤΟ ΕΠΟΜΕΝΟ ΒΗΜΑ */
+
+    if (pos < 4) {
+
+        pos++;
+
+        render();
+
+        return;
+
+    }
+
+
+    /* =====================================
+       ΑΝΤΙΓΡΑΦΗ ΣΤΟΙΧΕΙΩΝ
+    ===================================== */
+
+    const msg = get('msg');
+
+    const text = summary;
+
+
+    if (!text) return;
+
+
+    let copied = false;
+
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        copied = true;
+
+    } catch {}
+
+
+    if (pos !== 4 || summary !== text) return;
+
+
+    /* ΕΝΑΛΛΑΚΤΙΚΗ ΑΝΤΙΓΡΑΦΗ */
+
+    if (!copied) {
+
+        manual.hidden = false;
+
+        manual.value = text;
+
+        manual.focus();
+
+        manual.select();
+
+        manual.setSelectionRange(0, text.length);
+
+
+        try {
+
+            copied = document.execCommand('copy');
+
+        } catch {}
+
+    }
+
+
+    manual.hidden = copied;
+
+
+    msg.textContent = copied
+
+        ? '✓ Τα στοιχεία αντιγράφηκαν. Πατήστε παρατεταμένα στο μήνυμα, επιλέξτε «Επικόλληση» και μετά «Αποστολή».'
+
+        : 'Επιλέξτε όλο το κείμενο στο πλαίσιο και πατήστε «Αντιγραφή».';
+
+
+    (copied ? msg : manual).scrollIntoView({
+
+        block: 'nearest'
+
+    });
+
+};
+
+
+/* =========================================
+   ΕΚΚΙΝΗΣΗ ΦΟΡΜΑΣ
+========================================= */
+
+form.addEventListener('change', () => {
+
+    form.elements.q02.setCustomValidity('');
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>
